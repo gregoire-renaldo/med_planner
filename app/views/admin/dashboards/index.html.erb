@@ -56,15 +56,52 @@
 
   <!-- Calendar View -->
   <div class="bg-white rounded-lg shadow-lg p-6">
-    <h2 class="text-2xl font-bold mb-6 text-gray-900">Appointments Calendar</h2>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-gray-900">Appointments Calendar</h2>
+      
+      <!-- View Mode Toggle -->
+      <div class="flex gap-2" data-controller="admin-calendar">
+        <button type="button" 
+                data-action="click->admin-calendar#switchToMonth"
+                data-admin-calendar-target="monthBtn"
+                class="px-4 py-2 rounded-lg font-semibold transition bg-blue-500 text-white">
+          Month View
+        </button>
+        <button type="button" 
+                data-action="click->admin-calendar#switchToWeek"
+                data-admin-calendar-target="weekBtn"
+                class="px-4 py-2 rounded-lg font-semibold transition bg-gray-200 text-gray-700 hover:bg-gray-300">
+          Week View
+        </button>
+      </div>
+    </div>
     
     <!-- Date Picker -->
     <div class="mb-6" data-controller="admin-calendar">
-      <h3 class="text-lg font-medium mb-4">Pick a date</h3>
+      <!-- Navigation Controls -->
+      <div class="flex items-center justify-between mb-4">
+        <button type="button" 
+                data-action="click->admin-calendar#previousPeriod"
+                class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-semibold text-gray-700 transition">
+          ← <span data-admin-calendar-target="prevLabel">Previous Month</span>
+        </button>
+        
+        <h3 class="text-xl font-bold text-gray-900" data-admin-calendar-target="periodTitle">
+          <%= @start_date.strftime('%B %Y') %>
+        </h3>
+        
+        <button type="button" 
+                data-action="click->admin-calendar#nextPeriod"
+                class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-semibold text-gray-700 transition">
+          <span data-admin-calendar-target="nextLabel">Next Month</span> →
+        </button>
+      </div>
+      
       <div class="overflow-x-auto pb-4">
-        <div class="grid grid-cols-7 md:grid-cols-14 gap-2 text-sm text-center mb-6 min-w-max">
-          <% start = Date.current.beginning_of_week %>
-          <% (0..55).each do |i| %>
+        <!-- Month View -->
+        <div data-admin-calendar-target="monthView" class="grid grid-cols-7 gap-2 text-sm text-center mb-6">
+          <% start = @start_date.beginning_of_month %>
+          <% (0..start.end_of_month.day - 1).each do |i| %>
             <% d = start + i.days %>
             <% day_appointments = @appointments.select { |a| a.start_time.to_date == d } %>
             <% is_today = d == Date.current %>
@@ -84,6 +121,34 @@
                 </div>
               <% else %>
                 <div class="text-xs text-gray-400 mt-1">—</div>
+              <% end %>
+            </button>
+          <% end %>
+        </div>
+        
+        <!-- Week View (hidden by default) -->
+        <div data-admin-calendar-target="weekView" class="hidden grid grid-cols-7 gap-2 text-sm text-center mb-6">
+          <% week_start = @start_date.beginning_of_week %>
+          <% (0..6).each do |i| %>
+            <% d = week_start + i.days %>
+            <% day_appointments = @appointments.select { |a| a.start_time.to_date == d } %>
+            <% is_today = d == Date.current %>
+            <button type="button" 
+                    data-action="click->admin-calendar#selectDate" 
+                    data-date="<%= d %>"
+                    class="p-4 rounded-lg border-2 transition <%= is_today ? 'bg-blue-100 border-blue-500' : 'bg-white border-gray-200 hover:border-blue-300 hover:bg-blue-50' %>">
+              <div class="font-semibold text-gray-900"><%= d.strftime('%A') %></div>
+              <div class="text-3xl font-bold text-gray-900"><%= d.day %></div>
+              <div class="text-sm text-gray-500"><%= d.strftime('%B %Y') %></div>
+              <% if day_appointments.any? %>
+                <div class="text-sm font-semibold mt-2">
+                  <span class="text-green-700"><%= day_appointments.select(&:confirmed?).count %> confirmed</span>
+                  <% if day_appointments.select(&:pending?).any? %>
+                    <div class="text-yellow-600">+<%= day_appointments.select(&:pending?).count %> pending</div>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="text-sm text-gray-400 mt-2">No appointments</div>
               <% end %>
             </button>
           <% end %>
