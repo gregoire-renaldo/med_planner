@@ -1,0 +1,28 @@
+<h1 class="text-2xl font-bold mb-6">Admin Planning</h1>
+
+<div class="flex gap-4 mb-4">
+  <%= link_to "Manage Settings", admin_settings_path, class: "bg-gray-200 px-4 py-2 rounded" %>
+</div>
+
+<%= month_calendar(events: @appointments) do |date, appointments| %>
+  <div class="text-xs text-gray-400"><%= date.day %></div>
+  
+  <% appointments.each do |appt| %>
+    <div class="p-1 mb-1 text-xs rounded border 
+                <%= appt.liberal? ? 'bg-blue-100 border-blue-300' : 'bg-green-100 border-green-300' %>
+                <%= 'opacity-50' if appt.canceled? %>">
+      <strong><%= appt.start_time.strftime("%H:%M") %></strong> <%= appt.user.first_name %>
+      
+      <% if appt.pending? %>
+        <div class="mt-1">
+          <%= button_to "✓", confirm_admin_appointment_path(appt), method: :patch, class: "inline text-green-600 font-bold" %>
+          <%= button_to "✗", cancel_admin_appointment_path(appt), method: :patch, class: "inline text-red-600 font-bold" %>
+        </div>
+      <% elsif appt.confirmed? && appt.liberal? %>
+        <div class="mt-1">
+          <%= button_to "Bill", generate_invoice_admin_appointment_path(appt), class: "text-blue-600 underline" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

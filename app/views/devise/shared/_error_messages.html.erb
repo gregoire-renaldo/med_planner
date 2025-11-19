@@ -1,0 +1,10 @@
+<% if resource && resource.errors.any? %>
+  <div class="bg-red-50 border border-red-200 text-red-800 p-3 rounded mb-4">
+    <h4 class="font-medium">Please fix the following errors:</h4>
+    <ul class="mt-2 list-disc list-inside space-y-1">
+      <% resource.errors.full_messages.each do |m| %>
+        <li><%= m %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

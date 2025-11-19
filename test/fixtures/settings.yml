@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  auto_accept: false
+  appointment_duration: 1
+  start_hour: 1
+  end_hour: 1
+  reminder_schedule: 
+  hourly_rate: 9.99
+
+two:
+  auto_accept: false
+  appointment_duration: 1
+  start_hour: 1
+  end_hour: 1
+  reminder_schedule: 
+  hourly_rate: 9.99

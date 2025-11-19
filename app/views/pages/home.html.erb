@@ -1,0 +1,12 @@
+<div class="text-center mt-20">
+  <h1 class="text-4xl font-bold mb-4">Doctor Appointment Manager</h1>
+  <p class="mb-8 text-gray-600">Manage appointments, billing, and planning simply.</p>
+
+  <% if user_signed_in? %>
+    <%= link_to "View Appointments", appointments_path, class: "bg-blue-600 px-4 py-2 text-white rounded" %>
+  <% else %>
+    <%= link_to "Sign up", new_user_registration_path, class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+    <%= " or " %>
+    <%= link_to "Log in", new_user_session_path, class: "underline text-sm" %>
+  <% end %>
+</div>
