@@ -81,10 +81,11 @@ asset_path: /rails/public/assets
 # Configure the image builder.
 builder:
   arch: amd64
-  
-  # Build on remote server instead of locally (avoids Mac resource limits)
-  remote: ubuntu@<%= ENV.fetch("IP_SERVER") %>
 
+  # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
+  # # Note: remote builder not fully supported in Kamal 2.8.2
+  # remote: ubuntu@<%= ENV.fetch("IP_SERVER") %>
+  #
   # # Pass arguments and secrets to the Docker build process
   # args:
   #   RUBY_VERSION: 3.3.5
