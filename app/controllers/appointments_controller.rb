@@ -1,4 +1,6 @@
 class AppointmentsController < ApplicationController
+  before_action :set_appointment, only: [:export_ics]
+
   def index
     @appointments = current_user.appointments.order(start_time: :asc)
   end
@@ -31,9 +33,29 @@ class AppointmentsController < ApplicationController
     render json: { slots: @slots.map { |s| s.strftime("%H:%M") } }
   end
 
+  def export_ics
+    ics = @appointment.to_ics
+    send_data ics, 
+      filename: "appointment_#{@appointment.id}.ics",
+      type: 'text/calendar',
+      disposition: 'attachment'
+  end
+
   private
 
+  def set_appointment
+    @appointment = current_user.appointments.find(params[:id])
+  end
+
   def appointment_params
-    params.require(:appointment).permit(:category, :notes)
+    params.require(:appointment).permit(
+      :category, 
+      :notes, 
+      :appointment_type,
+      :appointment_for_first_name,
+      :appointment_for_last_name,
+      :appointment_for_email,
+      :appointment_for_phone
+    )
   end
 end
