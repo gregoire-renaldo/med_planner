@@ -4,6 +4,9 @@ Rails.application.routes.draw do
   
   root to: "pages#home"
 
+  # route for up
+  get "/up", to: proc { [200, {}, ["OK"]] }
+
   namespace :admin do
     root to: "dashboards#index"
     get "settings", to: "dashboards#settings"
