@@ -1,14 +1,141 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static targets = ["monthView", "weekView", "monthBtn", "weekBtn", "periodTitle", "prevLabel", "nextLabel"]
+  
+  connect() {
+    // Get current date from URL params or use today
+    const urlParams = new URLSearchParams(window.location.search)
+    const startDateParam = urlParams.get('start_date')
+    const viewModeParam = urlParams.get('view_mode')
+    
+    if (startDateParam) {
+      this.currentDate = new Date(startDateParam + 'T12:00:00')
+    } else {
+      this.currentDate = new Date()
+    }
+    
+    this.viewMode = viewModeParam || 'month'
+    this.updateView()
+    this.updatePeriodTitle()
+  }
+  
+  switchToMonth(event) {
+    event.preventDefault()
+    this.viewMode = 'month'
+    this.updateView()
+    this.navigateToDate(this.currentDate, 'month')
+  }
+  
+  switchToWeek(event) {
+    event.preventDefault()
+    this.viewMode = 'week'
+    this.updateView()
+    this.navigateToDate(this.currentDate, 'week')
+  }
+  
+  previousPeriod(event) {
+    event.preventDefault()
+    if (this.viewMode === 'month') {
+      this.currentDate.setMonth(this.currentDate.getMonth() - 1)
+    } else {
+      this.currentDate.setDate(this.currentDate.getDate() - 7)
+    }
+    this.navigateToDate(this.currentDate, this.viewMode)
+  }
+  
+  nextPeriod(event) {
+    event.preventDefault()
+    if (this.viewMode === 'month') {
+      this.currentDate.setMonth(this.currentDate.getMonth() + 1)
+    } else {
+      this.currentDate.setDate(this.currentDate.getDate() + 7)
+    }
+    this.navigateToDate(this.currentDate, this.viewMode)
+  }
+  
+  updateView() {
+    // Update button styles
+    if (this.hasMonthBtnTarget && this.hasWeekBtnTarget) {
+      if (this.viewMode === 'month') {
+        this.monthBtnTarget.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300')
+        this.monthBtnTarget.classList.add('bg-blue-500', 'text-white')
+        this.weekBtnTarget.classList.remove('bg-blue-500', 'text-white')
+        this.weekBtnTarget.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300')
+      } else {
+        this.weekBtnTarget.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300')
+        this.weekBtnTarget.classList.add('bg-blue-500', 'text-white')
+        this.monthBtnTarget.classList.remove('bg-blue-500', 'text-white')
+        this.monthBtnTarget.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300')
+      }
+    }
+    
+    // Update view visibility
+    if (this.hasMonthViewTarget && this.hasWeekViewTarget) {
+      if (this.viewMode === 'month') {
+        this.monthViewTarget.classList.remove('hidden')
+        this.weekViewTarget.classList.add('hidden')
+      } else {
+        this.monthViewTarget.classList.add('hidden')
+        this.weekViewTarget.classList.remove('hidden')
+      }
+    }
+    
+    // Update labels
+    if (this.hasPrevLabelTarget && this.hasNextLabelTarget) {
+      if (this.viewMode === 'month') {
+        this.prevLabelTarget.textContent = 'Previous Month'
+        this.nextLabelTarget.textContent = 'Next Month'
+      } else {
+        this.prevLabelTarget.textContent = 'Previous Week'
+        this.nextLabelTarget.textContent = 'Next Week'
+      }
+    }
+  }
+  
+  navigateToDate(date, viewMode) {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    const dateStr = `${year}-${month}-${day}`
+    
+    const url = new URL(window.location.href)
+    url.searchParams.set('start_date', dateStr)
+    url.searchParams.set('view_mode', viewMode)
+    window.location.href = url.toString()
+  }
+  
+  updatePeriodTitle() {
+    if (!this.hasPeriodTitleTarget) return
+    
+    if (this.viewMode === 'month') {
+      const monthYear = this.currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+      this.periodTitleTarget.textContent = monthYear
+    } else {
+      const weekStart = new Date(this.currentDate)
+      const dayOfWeek = weekStart.getDay()
+      const diff = weekStart.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1)
+      weekStart.setDate(diff)
+      
+      const weekEnd = new Date(weekStart)
+      weekEnd.setDate(weekEnd.getDate() + 6)
+      
+      const options = { month: 'short', day: 'numeric', year: 'numeric' }
+      const start = weekStart.toLocaleDateString('en-US', options)
+      const end = weekEnd.toLocaleDateString('en-US', options)
+      
+      this.periodTitleTarget.textContent = `${start} - ${end}`
+    }
+  }
+  
   selectDate(event) {
     event.preventDefault()
     const button = event.currentTarget
     const date = button.dataset.date
-    const dateObj = new Date(date)
+    const dateObj = new Date(date + 'T12:00:00')
     
     // Update selected state
-    this.element.querySelectorAll('button').forEach(btn => {
+    document.querySelectorAll('button[data-date]').forEach(btn => {
       if (btn === button) {
         btn.classList.add('ring-4', 'ring-blue-400')
       } else {
