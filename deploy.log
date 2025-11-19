@@ -1,0 +1,43 @@
+Build and push app image...
+  INFO [82336663] Running docker --version && docker buildx version as greg@localhost
+  INFO [82336663] Finished in 0.173 seconds with exit status 0 (successful).
+  INFO [4cbbdf41] Running docker login -u [REDACTED] -p [REDACTED] as greg@localhost
+  INFO [4cbbdf41] Finished in 4.851 seconds with exit status 0 (successful).
+Building from a local git clone, so ignoring these uncommitted changes:
+ M .gitignore
+ M .kamal/secrets
+ M README.md
+ M config/deploy.yml
+?? DEPLOYMENT_FIXED.md
+?? DEPLOYMENT_IN_PROGRESS.md
+?? DEPLOY_GUIDE.md
+?? FINAL_FIX.md
+?? KAMAL_COMMANDS.md
+?? README-deploy.md
+?? deploy.log
+?? docker-compose.yml
+?? scripts/
+  INFO Cloning repo into build directory `/var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/`...
+  INFO [fa0619f5] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b clone /Users/greg/code/gregoire-renaldo/planning/med_planner --recurse-submodules as greg@localhost
+  INFO Resetting local clone as `/var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/` already exists...
+  INFO [43627c9d] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ remote set-url origin /Users/greg/code/gregoire-renaldo/planning/med_planner as greg@localhost
+  INFO [43627c9d] Finished in 0.025 seconds with exit status 0 (successful).
+  INFO [a272c749] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ fetch origin as greg@localhost
+  INFO [a272c749] Finished in 0.097 seconds with exit status 0 (successful).
+  INFO [3324457d] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ reset --hard 1e8a71813acd94dec612cf039e7961828c1877e2 as greg@localhost
+  INFO [3324457d] Finished in 0.076 seconds with exit status 0 (successful).
+  INFO [cbdb9c2e] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ clean -fdx as greg@localhost
+  INFO [cbdb9c2e] Finished in 0.024 seconds with exit status 0 (successful).
+  INFO [3a5290ec] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ submodule update --init as greg@localhost
+  INFO [3a5290ec] Finished in 0.183 seconds with exit status 0 (successful).
+  INFO [d6f15b69] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ status --porcelain as greg@localhost
+  INFO [d6f15b69] Finished in 0.031 seconds with exit status 0 (successful).
+  INFO [b04480f0] Running /usr/bin/env git -C /var/folders/wk/5dcqvg_x29q0n_djpms1140c0000gn/T/kamal-clones/med_planner-f747589d5c86b/med_planner/ rev-parse HEAD as greg@localhost
+  INFO [b04480f0] Finished in 0.021 seconds with exit status 0 (successful).
+  INFO [18dcd4ac] Running docker buildx inspect kamal-local-docker-container as greg@localhost
+  WARN Missing compatible builder, so creating a new one first
+  INFO [7226f191] Running docker buildx rm kamal-local-docker-container as greg@localhost
+  INFO [9201d45b] Running docker buildx create --name kamal-local-docker-container --driver=docker-container as greg@localhost
+  INFO [9201d45b] Finished in 0.182 seconds with exit status 0 (successful).
+  INFO [3597a2d6] Running docker buildx build --output=type=registry --platform linux/amd64 --builder kamal-local-docker-container -t gregrnldo/med_planner:1e8a71813acd94dec612cf039e7961828c1877e2 -t gregrnldo/med_planner:latest --label service="med_planner" --file Dockerfile . 2>&1 as greg@localhost
+ DEBUG [3597a2d6] Command: docker buildx build --output=type=registry --platform linux/amd64 --builder kamal-local-docker-container -t gregrnldo/med_planner:1e8a71813acd94dec612cf039e7961828c1877e2 -t gregrnldo/med_planner:latest --label service="med_planner" --file Dockerfile . 2>&1
