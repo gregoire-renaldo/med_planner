@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+  <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h2 style="color: #2563eb;">New Appointment Request</h2>
+    
+    <p>Hello Dr. <%= @admin.first_name %>,</p>
+    
+    <p>A new appointment has been requested. Here are the details:</p>
+    
+    <div style="background-color: #f3f4f6; padding: 15px; border-radius: 5px; margin: 20px 0;">
+      <h3 style="margin-top: 0;">Appointment Details</h3>
+      <p style="margin: 5px 0;"><strong>Date & Time:</strong> <%= @appointment.start_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+      <p style="margin: 5px 0;"><strong>Type:</strong> <%= @appointment.appointment_type.humanize %></p>
+      <p style="margin: 5px 0;"><strong>Category:</strong> <%= @appointment.category.humanize %></p>
+      <p style="margin: 5px 0;"><strong>Status:</strong> <%= @appointment.status.humanize %></p>
+    </div>
+    
+    <div style="background-color: #eff6ff; padding: 15px; border-radius: 5px; margin: 20px 0;">
+      <h3 style="margin-top: 0;">Patient Information</h3>
+      <p style="margin: 5px 0;"><strong>Name:</strong> <%= @appointment.appointment_for_first_name %> <%= @appointment.appointment_for_last_name %></p>
+      <p style="margin: 5px 0;"><strong>Email:</strong> <%= @appointment.appointment_for_email %></p>
+      <p style="margin: 5px 0;"><strong>Phone:</strong> <%= @appointment.appointment_for_phone %></p>
+    </div>
+    
+    <div style="background-color: #fef3c7; padding: 15px; border-radius: 5px; margin: 20px 0;">
+      <h3 style="margin-top: 0;">Booked By</h3>
+      <p style="margin: 5px 0;"><strong>User:</strong> <%= @appointment.user.first_name %> <%= @appointment.user.last_name %></p>
+      <p style="margin: 5px 0;"><strong>Email:</strong> <%= @appointment.user.email %></p>
+      <p style="margin: 5px 0;"><strong>Phone:</strong> <%= @appointment.user.phone_number %></p>
+    </div>
+    
+    <% if @appointment.notes.present? %>
+      <div style="background-color: #f9fafb; padding: 15px; border-radius: 5px; margin: 20px 0;">
+        <h3 style="margin-top: 0;">Notes</h3>
+        <p style="margin: 5px 0;"><%= @appointment.notes %></p>
+      </div>
+    <% end %>
+    
+    <p>Please log in to your dashboard to confirm or manage this appointment.</p>
+    
+    <p>Best regards,<br/>
+    Med Planner System</p>
+  </div>
+</body>
+</html>

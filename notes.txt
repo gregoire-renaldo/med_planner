@@ -1,0 +1,14 @@
+The user must create an account with more informations : first_name, last_name, age, phone number, mail
+Ask for whom is the appointment : can be someone else than the person making the appointment
+Create 2 different types of appointments : in the practice and in visioconference
+In the settings, we must be able to allow only one type of appointment per day or timespan
+
+
+the admin must have a setting to enable wich would prevent new patients from making appointments without a previous validation by the physician??
+the admin should be able to create appointments for different time periods every day, and create a rule for setting a specific schedule by days of the week
+An email should be sent to the physician warning for the creation of a new appointment
+The patient should recieve an email confirming the appointment has been made
+the slots have to be more configurable. right name it slices the available time in the duration of the appointments. there is no break, or no way for the admin to block 2 slots for example.
+
+patient should have modals to confirm action is done (request for appointment snet).
+patient should be able to add the appointment to his calendar

@@ -17,6 +17,16 @@
         </div>
 
         <div>
+          <%= f.label :phone_number, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.telephone_field :phone_number, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", placeholder: "+33 6 12 34 56 78" %>
+        </div>
+
+        <div>
+          <%= f.label :age, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.number_field :age, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", min: 1, max: 150 %>
+        </div>
+
+        <div>
           <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
           <%= f.email_field :email, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
         </div>

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  day_of_week: 1
+  start_time: 2025-11-19 21:39:21
+  end_time: 2025-11-19 21:39:21
+  active: false
+
+two:
+  day_of_week: 1
+  start_time: 2025-11-19 21:39:21
+  end_time: 2025-11-19 21:39:21
+  active: false
