@@ -2,8 +2,8 @@ class Appointment < ApplicationRecord
   belongs_to :user
   has_one :invoice, dependent: :destroy
   
-  enum status: { pending: 0, confirmed: 1, canceled: 2 }
-  enum category: { social_security: 0, liberal: 1 }
+  enum :status, { pending: 0, confirmed: 1, canceled: 2 }
+  enum :category, { social_security: 0, liberal: 1 }
 
   validates :start_time, presence: true
   validate :no_overlap, if: -> { start_time.present? }
