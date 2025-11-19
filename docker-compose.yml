@@ -1,0 +1,39 @@
+version: '3.9'
+services:
+  med_planner:
+    image: gregrnldo/med_planner:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    environment:
+      - RAILS_ENV=production
+      - DB_HOST=db
+      - POSTGRES_USER=med_planner
+      - POSTGRES_DB=med_planner_production
+    volumes:
+      - med_planner_storage:/rails/storage
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=med_planner
+      # Use a strong password in production; keep off this file in public repos
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+    volumes:
+      - med_planner_db:/var/lib/postgresql/data
+    secrets:
+      - postgres_password
+
+volumes:
+  med_planner_storage:
+  med_planner_db:
+
+secrets:
+  postgres_password:
+    file: ./postgres_password.secret
