@@ -1,7 +1,8 @@
 module Admin
   class DashboardsController < BaseController
     def index
-      @appointments = Appointment.where(start_time: params.fetch(:start_date, Date.today).beginning_of_month.beginning_of_week..params.fetch(:start_date, Date.today).end_of_month.end_of_week)
+      start_date = params[:start_date].present? ? Date.parse(params[:start_date]) : Date.today
+      @appointments = Appointment.where(start_time: start_date.beginning_of_month.beginning_of_week..start_date.end_of_month.end_of_week)
     end
     
     def settings

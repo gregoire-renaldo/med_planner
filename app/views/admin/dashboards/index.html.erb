@@ -1,30 +1,218 @@
-<h1 class="text-2xl font-bold mb-6">Admin Planning</h1>
-
-<div class="flex gap-4 mb-4">
-  <%= link_to "Manage Settings", admin_settings_path, class: "bg-gray-200 px-4 py-2 rounded hover:bg-gray-300" %>
-  <%= link_to "Weekly Schedule", admin_schedule_rules_path, class: "bg-blue-200 px-4 py-2 rounded hover:bg-blue-300" %>
-  <%= link_to "Blocked Slots", admin_blocked_slots_path, class: "bg-red-200 px-4 py-2 rounded hover:bg-red-300" %>
-</div>
-
-<%= month_calendar(events: @appointments) do |date, appointments| %>
-  <div class="text-xs text-gray-400"><%= date.day %></div>
-  
-  <% appointments.each do |appt| %>
-    <div class="p-1 mb-1 text-xs rounded border 
-                <%= appt.liberal? ? 'bg-blue-100 border-blue-300' : 'bg-green-100 border-green-300' %>
-                <%= 'opacity-50' if appt.canceled? %>">
-      <strong><%= appt.start_time.strftime("%H:%M") %></strong> <%= appt.user.first_name %>
-      
-      <% if appt.pending? %>
-        <div class="mt-1">
-          <%= button_to "✓", confirm_admin_appointment_path(appt), method: :patch, class: "inline text-green-600 font-bold" %>
-          <%= button_to "✗", cancel_admin_appointment_path(appt), method: :patch, class: "inline text-red-600 font-bold" %>
-        </div>
-      <% elsif appt.confirmed? && appt.liberal? %>
-        <div class="mt-1">
-          <%= button_to "Bill", generate_invoice_admin_appointment_path(appt), class: "text-blue-600 underline" %>
-        </div>
+<div class="max-w-7xl mx-auto my-10">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+    <div class="flex gap-3">
+      <%= link_to admin_settings_path, class: "bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition" do %>
+        ⚙️ Settings
+      <% end %>
+      <%= link_to admin_schedule_rules_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" do %>
+        📅 Schedule
+      <% end %>
+      <%= link_to admin_blocked_slots_path, class: "bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition" do %>
+        🚫 Blocked Slots
       <% end %>
     </div>
-  <% end %>
-<% end %>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-600">Total Appointments</p>
+          <p class="text-3xl font-bold text-gray-900"><%= @appointments.count %></p>
+        </div>
+        <div class="text-4xl">📋</div>
+      </div>
+    </div>
+    <div class="bg-yellow-50 rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-600">Pending</p>
+          <p class="text-3xl font-bold text-yellow-600"><%= @appointments.select(&:pending?).count %></p>
+        </div>
+        <div class="text-4xl">⏳</div>
+      </div>
+    </div>
+    <div class="bg-green-50 rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-600">Confirmed</p>
+          <p class="text-3xl font-bold text-green-600"><%= @appointments.select(&:confirmed?).count %></p>
+        </div>
+        <div class="text-4xl">✅</div>
+      </div>
+    </div>
+    <div class="bg-red-50 rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-600">Canceled</p>
+          <p class="text-3xl font-bold text-red-600"><%= @appointments.select(&:canceled?).count %></p>
+        </div>
+        <div class="text-4xl">❌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar View -->
+  <div class="bg-white rounded-lg shadow-lg p-6">
+    <h2 class="text-2xl font-bold mb-6 text-gray-900">Appointments Calendar</h2>
+    
+    <!-- Date Picker -->
+    <div class="mb-6" data-controller="admin-calendar">
+      <h3 class="text-lg font-medium mb-4">Pick a date</h3>
+      <div class="overflow-x-auto pb-4">
+        <div class="grid grid-cols-7 md:grid-cols-14 gap-2 text-sm text-center mb-6 min-w-max">
+          <% start = Date.current.beginning_of_week %>
+          <% (0..55).each do |i| %>
+            <% d = start + i.days %>
+            <% day_appointments = @appointments.select { |a| a.start_time.to_date == d } %>
+            <% is_today = d == Date.current %>
+            <button type="button" 
+                    data-action="click->admin-calendar#selectDate" 
+                    data-date="<%= d %>"
+                    class="p-3 rounded-lg border-2 transition <%= is_today ? 'bg-blue-100 border-blue-500' : 'bg-white border-gray-200 hover:border-blue-300 hover:bg-blue-50' %>">
+              <div class="font-semibold text-gray-900"><%= d.strftime('%a') %></div>
+              <div class="text-xl font-bold text-gray-900"><%= d.day %></div>
+              <div class="text-xs text-gray-500"><%= d.strftime('%b') %></div>
+              <% if day_appointments.any? %>
+                <div class="text-xs font-semibold mt-1">
+                  <span class="text-green-700"><%= day_appointments.select(&:confirmed?).count %></span>
+                  <% if day_appointments.select(&:pending?).any? %>
+                    <span class="text-yellow-600 ml-1">+<%= day_appointments.select(&:pending?).count %></span>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="text-xs text-gray-400 mt-1">—</div>
+              <% end %>
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Date Details -->
+    <div id="selected-date-details" class="hidden mb-6 bg-gray-50 rounded-lg p-6">
+      <h3 class="text-xl font-bold mb-4" id="selected-date-title"></h3>
+      <div id="selected-date-content" class="space-y-3"></div>
+    </div>
+    
+    <%= month_calendar(events: @appointments, class: "custom-calendar") do |date, appointments| %>
+      <div class="calendar-day h-32 relative">
+        <div class="text-sm font-semibold text-gray-700 mb-2"><%= date.day %></div>
+        
+        <div class="space-y-1 overflow-y-auto max-h-24">
+          <% appointments.sort_by(&:start_time).each do |appt| %>
+            <div class="text-xs rounded-lg p-2 border-l-4 
+                        <%= if appt.pending?
+                              'bg-yellow-50 border-yellow-400'
+                            elsif appt.confirmed?
+                              if appt.liberal?
+                                'bg-blue-50 border-blue-400'
+                              else
+                                'bg-green-50 border-green-400'
+                              end
+                            elsif appt.canceled?
+                              'bg-red-50 border-red-400 opacity-60'
+                            end %>">
+              <div class="font-bold text-gray-900">
+                <%= appt.start_time.strftime("%H:%M") %>
+              </div>
+              <div class="text-gray-700">
+                <%= appt.appointment_for_first_name.presence || appt.user.first_name %>
+              </div>
+              <div class="text-gray-500 text-xs">
+                <%= appt.appointment_type&.humanize %>
+              </div>
+              
+              <% if appt.pending? %>
+                <div class="mt-2 flex gap-1">
+                  <%= button_to confirm_admin_appointment_path(appt), method: :patch, class: "flex-1 bg-green-500 text-white text-xs py-1 px-2 rounded hover:bg-green-600" do %>
+                    ✓
+                  <% end %>
+                  <%= button_to cancel_admin_appointment_path(appt), method: :patch, class: "flex-1 bg-red-500 text-white text-xs py-1 px-2 rounded hover:bg-red-600" do %>
+                    ✗
+                  <% end %>
+                </div>
+              <% elsif appt.confirmed? && appt.liberal? %>
+                <div class="mt-2">
+                  <%= button_to generate_invoice_admin_appointment_path(appt), class: "w-full bg-blue-500 text-white text-xs py-1 px-2 rounded hover:bg-blue-600" do %>
+                    💰 Bill
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+<!-- Appointments Data for JavaScript -->
+<script>
+  window.appointmentsData = <%= raw @appointments.group_by { |a| a.start_time.to_date }.transform_values { |appts| 
+    appts.map { |a| {
+      id: a.id,
+      time: a.start_time.strftime("%H:%M"),
+      patient_name: a.appointment_for_first_name.presence || a.user.first_name,
+      patient_last_name: a.appointment_for_last_name.presence || a.user.last_name,
+      appointment_type: a.appointment_type,
+      category: a.category,
+      status: a.status,
+      liberal: a.liberal?,
+      notes: a.notes,
+      confirm_path: confirm_admin_appointment_path(a),
+      cancel_path: cancel_admin_appointment_path(a),
+      invoice_path: (generate_invoice_admin_appointment_path(a) if a.liberal?)
+    }}
+  }.to_json %>;
+</script>
+
+  <!-- Legend -->
+  <div class="mt-6 bg-white rounded-lg shadow p-4">
+    <h3 class="text-sm font-semibold text-gray-700 mb-3">Legend</h3>
+    <div class="flex flex-wrap gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <div class="w-4 h-4 bg-yellow-50 border-l-4 border-yellow-400 rounded"></div>
+        <span class="text-gray-600">Pending</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-4 h-4 bg-green-50 border-l-4 border-green-400 rounded"></div>
+        <span class="text-gray-600">Confirmed (Sécu)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-4 h-4 bg-blue-50 border-l-4 border-blue-400 rounded"></div>
+        <span class="text-gray-600">Confirmed (Liberal)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-4 h-4 bg-red-50 border-l-4 border-red-400 rounded opacity-60"></div>
+        <span class="text-gray-600">Canceled</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .custom-calendar {
+    @apply w-full;
+  }
+  .custom-calendar table {
+    @apply w-full border-collapse;
+  }
+  .custom-calendar th {
+    @apply bg-gray-100 text-gray-700 font-semibold text-sm py-3 px-2 text-center border border-gray-200;
+  }
+  .custom-calendar td {
+    @apply border border-gray-200 p-2 align-top bg-white;
+  }
+  .custom-calendar td:hover {
+    @apply bg-gray-50;
+  }
+  .custom-calendar .today {
+    @apply bg-blue-50;
+  }
+  .custom-calendar .prev-month,
+  .custom-calendar .next-month {
+    @apply bg-gray-50 text-gray-400;
+  }
+</style>
