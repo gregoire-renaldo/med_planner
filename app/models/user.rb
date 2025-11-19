@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
   
-  enum :role, { patient: 0, admin: 1 }
+  enum role: { patient: 0, admin: 1 }
   has_many :appointments
   
   def name
