@@ -83,7 +83,8 @@ production:
     <<: *default
     database: med_planner_production
     username: med_planner
-    password: <%= ENV["MED_PLANNER_DATABASE_PASSWORD"] %>
+    password: <%= ENV["POSTGRES_PASSWORD"] %>
+    host: <%= ENV["DB_HOST"] %>
   cache:
     <<: *primary_production
     database: med_planner_production_cache
