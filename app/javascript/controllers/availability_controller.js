@@ -11,7 +11,13 @@ export default class extends Controller {
     const date = e.target.value
     if (!date) { this.slotsTarget.innerHTML = '<p class="text-gray-500">Select a date to see availabilities.</p>'; return }
 
-    fetch(`/appointments/availabilities?date=${encodeURIComponent(date)}`)
+    // Get professional_id from hidden field
+    const professionalIdField = document.querySelector('input[name="appointment[professional_id]"]')
+    const professionalId = professionalIdField ? professionalIdField.value : ''
+    
+    const url = `/appointments/availabilities?date=${encodeURIComponent(date)}&professional_id=${encodeURIComponent(professionalId)}`
+    
+    fetch(url)
       .then(r => r.json())
       .then(data => this.renderSlots(data.slots))
       .catch(() => {
