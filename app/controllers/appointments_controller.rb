@@ -21,7 +21,11 @@ class AppointmentsController < ApplicationController
   def create
     # Convert date and time slot to datetime
     if params[:date].blank? || params[:time].blank?
-      redirect_to new_appointment_path(professional_id: appointment_params[:professional_id]), alert: "Please select a date and a time slot." and return
+      flash.now[:alert] = "Please select a date and a time slot."
+      @appointment = current_user.appointments.new(appointment_params)
+      @professional = User.professionals.find_by(id: appointment_params[:professional_id])
+      @appointment.professional = @professional
+      render :new and return
     end
 
     start_dt = DateTime.parse("#{params[:date]} #{params[:time]}")
@@ -41,7 +45,8 @@ class AppointmentsController < ApplicationController
     if @appointment.save
       redirect_to appointments_path, notice: "Appointment requested."
     else
-      redirect_to new_appointment_path(professional_id: @appointment.professional_id), alert: @appointment.errors.full_messages.to_sentence
+      # Render the form again with errors, preserving all user input
+      render :new, status: :unprocessable_entity
     end
   end
 
