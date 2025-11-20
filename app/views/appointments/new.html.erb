@@ -8,8 +8,9 @@
         <% start = Date.current %>
         <% (0..20).each do |i| %>
           <% d = start + i.days %>
-          <% slots = AvailabilityService.new(d).perform %>
-          <% disabled = !Setting.instance.available_weekdays.map(&:to_i).include?(d.wday) || Holiday.where("start_date <= ? AND end_date >= ?", d, d).exists? %>
+          <% slots = AvailabilityService.new(d, @professional).perform %>
+          <% available_weekdays = @professional&.setting ? @professional.setting.available_weekdays : Setting.instance.available_weekdays %>
+          <% disabled = !available_weekdays.map(&:to_i).include?(d.wday) || Holiday.where("start_date <= ? AND end_date >= ?", d, d).exists? %>
           <button type="button" data-action="click->availability#selectDate" data-date="<%= d %>" class="p-2 rounded <%= disabled ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white hover:bg-blue-50' %>">
             <div class="font-medium"><%= d.strftime('%a') %></div>
             <div><%= d.day %></div>
@@ -25,6 +26,7 @@
       </div>
     </div>
     <%= form_with model: @appointment, url: appointments_path, local: true, html: { data: { action: "submit->availability#validate" } } do |f| %>
+      <%= f.hidden_field :professional_id, value: @professional&.id %>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium text-gray-700">Date</label>
