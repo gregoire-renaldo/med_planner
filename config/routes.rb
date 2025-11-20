@@ -33,6 +33,8 @@ Rails.application.routes.draw do
     resources :blocked_slots
   end
 
+  resources :professionals, only: [ :index, :show ]
+
   resources :appointments, only: [ :index, :new, :create, :show ] do
     collection do
       get :availabilities
