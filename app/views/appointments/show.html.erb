@@ -34,12 +34,12 @@
 
         <div>
           <p class="text-sm text-gray-500">Type</p>
-          <p class="text-base font-medium text-gray-900"><%= @appointment.appointment_type.humanize %></p>
+          <p class="text-base font-medium text-gray-900"><%= @appointment.appointment_type&.humanize %></p>
         </div>
 
         <div>
           <p class="text-sm text-gray-500">Category</p>
-          <p class="text-base font-medium text-gray-900"><%= @appointment.category.humanize %></p>
+          <p class="text-base font-medium text-gray-900"><%= @appointment.category&.humanize %></p>
         </div>
       </div>
 
