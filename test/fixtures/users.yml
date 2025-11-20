@@ -4,8 +4,20 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+one:
+  first_name: "Fixture"
+  last_name: "One"
+  email: "fixture_one@example.com"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  phone_number: "+33600000001"
+  role: 0 # patient
+  validation_status: 1 # approved
+
+two:
+  first_name: "Fixture"
+  last_name: "Two"
+  email: "fixture_two@example.com"
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  phone_number: "+33600000002"
+  role: 0 # patient
+  validation_status: 1 # approved
