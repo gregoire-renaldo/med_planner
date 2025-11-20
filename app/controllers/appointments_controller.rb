@@ -9,11 +9,13 @@ class AppointmentsController < ApplicationController
   end
 
   def new
-    @appointment = Appointment.new
-    if params[:professional_id]
-      @professional = User.professionals.find_by(id: params[:professional_id])
-      @appointment.professional = @professional
+    if params[:professional_id].blank?
+      redirect_to professionals_path, notice: "Please select a professional to book an appointment." and return
     end
+
+    @appointment = Appointment.new
+    @professional = User.professionals.find_by(id: params[:professional_id])
+    @appointment.professional = @professional
   end
 
   def create

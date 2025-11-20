@@ -14,7 +14,7 @@
         <div class="px-4 py-5 sm:p-6">
           <div class="flex items-center mb-4">
             <div class="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xl">
-              <%= pro.first_name.first %><%= pro.last_name.first %>
+              <%= pro.first_name&.first || '?' %><%= pro.last_name&.first || '?' %>
             </div>
             <div class="ml-4">
               <h3 class="text-lg font-medium text-gray-900"><%= pro.name %></h3>

@@ -1,13 +1,13 @@
 <div class="space-y-6">
   <div class="flex items-center justify-between">
     <h1 class="text-2xl font-semibold">My Appointments</h1>
-    <%= link_to "New Appointment", new_appointment_path, class: "bg-blue-600 text-white px-3 py-1 rounded" %>
+    <%= link_to "New Appointment", professionals_path, class: "bg-blue-600 text-white px-3 py-1 rounded" %>
   </div>
 
   <% if @appointments.blank? %>
     <div class="bg-white p-4 rounded shadow text-center">
       <p class="text-gray-700">You have no appointments yet.</p>
-      <p class="mt-2"><%= link_to "Request an appointment", new_appointment_path, class: "text-blue-600 underline" %></p>
+      <p class="mt-2"><%= link_to "Request an appointment", professionals_path, class: "text-blue-600 underline" %></p>
     </div>
   <% else %>
     <div class="bg-white rounded shadow overflow-x-auto">
