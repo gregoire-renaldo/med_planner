@@ -4,27 +4,12 @@
   <div data-controller="availability" class="bg-white p-6 rounded shadow">
     <div class="mb-6">
       <h3 class="text-lg font-medium mb-2">Pick a date</h3>
-      <div class="grid grid-cols-7 gap-2 text-sm text-center">
-        <% start = Date.current %>
-        <% (0..20).each do |i| %>
-          <% d = start + i.days %>
-          <% slots = AvailabilityService.new(d).perform %>
-          <% disabled = !Setting.instance.available_weekdays.map(&:to_i).include?(d.wday) || Holiday.where("start_date <= ? AND end_date >= ?", d, d).exists? %>
-          <button type="button" data-action="click->availability#selectDate" data-date="<%= d %>" class="p-2 rounded <%= disabled ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white hover:bg-blue-50' %>">
-            <div class="font-medium"><%= d.strftime('%a') %></div>
-            <div><%= d.day %></div>
-            <% if !disabled && slots.any? %>
-              <div class="text-xs text-green-700 mt-1"><%= pluralize(slots.size, 'slot') %></div>
-            <% elsif disabled %>
-              <div class="text-xs text-red-500 mt-1">Closed</div>
-            <% else %>
-              <div class="text-xs text-gray-500 mt-1">No slots</div>
-            <% end %>
-          </button>
-        <% end %>
-      </div>
+      <%= turbo_frame_tag "availability_calendar" do %>
+        <%= render "appointments/calendar", professional: @professional %>
+      <% end %>
     </div>
-    <%= form_with model: @appointment, url: appointments_path, local: true, html: { data: { action: "submit->availability#validate" } } do |f| %>
+    <%= form_with model: @appointment, url: appointments_path, html: { data: { action: "submit->availability#validate" } } do |f| %>
+      <%= f.hidden_field :professional_id, value: @professional&.id %>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium text-gray-700">Date</label>
