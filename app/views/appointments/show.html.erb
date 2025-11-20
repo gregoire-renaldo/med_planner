@@ -1,0 +1,86 @@
+<div class="max-w-3xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Appointment Details</h1>
+    <%= link_to "Back to Appointments", appointments_path, class: "text-gray-600 hover:text-gray-900" %>
+  </div>
+
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+      <h2 class="text-lg font-medium text-gray-900">
+        <%= @appointment.start_time.strftime("%A, %B %d, %Y") %>
+      </h2>
+      <div>
+        <% if @appointment.pending? %>
+          <span class="px-3 py-1 text-sm rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+        <% elsif @appointment.confirmed? %>
+          <span class="px-3 py-1 text-sm rounded-full bg-green-100 text-green-800">Confirmed</span>
+        <% elsif @appointment.canceled? %>
+          <span class="px-3 py-1 text-sm rounded-full bg-red-100 text-red-800">Canceled</span>
+        <% else %>
+          <span class="px-3 py-1 text-sm rounded-full bg-gray-100 text-gray-800"><%= @appointment.status.to_s.humanize %></span>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-sm text-gray-500">Time</p>
+          <p class="text-base font-medium text-gray-900">
+            <%= @appointment.start_time.strftime("%H:%M") %> - <%= @appointment.end_time.strftime("%H:%M") %>
+            <span class="text-gray-500 text-sm font-normal">(<%= Setting.instance.appointment_duration %> mins)</span>
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Type</p>
+          <p class="text-base font-medium text-gray-900"><%= @appointment.appointment_type&.humanize %></p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Category</p>
+          <p class="text-base font-medium text-gray-900"><%= @appointment.category&.humanize %></p>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-200 pt-4">
+        <h3 class="text-sm font-medium text-gray-500 mb-2">Patient Details</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-sm text-gray-500">Name</p>
+            <p class="text-base text-gray-900">
+              <%= @appointment.appointment_for_first_name %> <%= @appointment.appointment_for_last_name %>
+            </p>
+          </div>
+          <% if @appointment.appointment_for_email.present? %>
+            <div>
+              <p class="text-sm text-gray-500">Email</p>
+              <p class="text-base text-gray-900"><%= @appointment.appointment_for_email %></p>
+            </div>
+          <% end %>
+          <% if @appointment.appointment_for_phone.present? %>
+            <div>
+              <p class="text-sm text-gray-500">Phone</p>
+              <p class="text-base text-gray-900"><%= @appointment.appointment_for_phone %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <% if @appointment.notes.present? %>
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-sm text-gray-500 mb-1">Notes</p>
+          <div class="bg-gray-50 p-3 rounded text-gray-700 text-sm">
+            <%= @appointment.notes %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="border-t border-gray-200 pt-4 flex justify-end">
+        <%= link_to export_ics_appointment_path(@appointment), class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do %>
+          📅 Add to Calendar
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
