@@ -1,17 +1,21 @@
 Rails.application.routes.draw do
   get "pages/home"
   devise_for :users
-  
+
   root to: "pages#home"
 
   # route for up
-  get "/up", to: proc { [200, {}, ["OK"]] }
+  get "/up", to: proc { [ 200, {}, [ "OK" ] ] }
+
+  # Email preview in development
+  mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
+
 
   namespace :admin do
     root to: "dashboards#index"
     get "settings", to: "dashboards#settings"
     patch "settings", to: "dashboards#update_settings"
-    
+
     resources :appointments, only: [] do
       member do
         patch :confirm
@@ -29,7 +33,7 @@ Rails.application.routes.draw do
     resources :blocked_slots
   end
 
-  resources :appointments, only: [:index, :new, :create] do
+  resources :appointments, only: [ :index, :new, :create, :show ] do
     collection do
       get :availabilities
     end

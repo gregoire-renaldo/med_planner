@@ -218,10 +218,10 @@ export default class extends Controller {
         }
         
         return `
-          <div class="border-l-4 ${statusColors[appt.status]} p-4 rounded-lg">
+          <div class="border-l-4 ${statusColors[appt.status] || 'border-gray-400 bg-gray-50'} p-4 rounded-lg">
             <div class="flex items-center justify-between mb-3">
               <div class="text-2xl font-bold text-gray-900">${appt.time}</div>
-              ${statusBadges[appt.status]}
+              ${statusBadges[appt.status] || '<span class="px-2 py-1 bg-gray-200 text-gray-800 rounded-full text-xs font-semibold">❓ Unknown</span>'}
             </div>
             <div class="space-y-2">
               <div>
