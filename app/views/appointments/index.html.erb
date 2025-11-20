@@ -17,6 +17,7 @@
             <th class="px-4 py-2">Date</th>
             <th class="px-4 py-2">Time</th>
             <th class="px-4 py-2">Category</th>
+            <th class="px-4 py-2">Type</th>
             <th class="px-4 py-2">Notes</th>
             <th class="px-4 py-2">Status</th>
             <th class="px-4 py-2">Actions</th>
@@ -27,12 +28,24 @@
             <tr class="border-t">
               <td class="px-4 py-2 align-top"><%= a.start_time&.to_date %></td>
               <td class="px-4 py-2 align-top"><%= a.start_time&.strftime("%H:%M") %> - <%= a.end_time&.strftime("%H:%M") %></td>
-              <td class="px-4 py-2 align-top"><%= a.category %></td>
-              <td class="px-4 py-2 align-top"><%= truncate(a.notes.to_s, length: 60) %></td>
-              <td class="px-4 py-2 align-top"><%= a.pending? ? "Pending" : a.confirmed? ? "Confirmed" : a.canceled? ? "Canceled" : a.status.to_s.humanize %></td>
+              <td class="px-4 py-2 align-top"><%= a.category&.humanize %></td>
+              <td class="px-4 py-2 align-top"><%= a.appointment_type&.humanize %></td>
+              <td class="px-4 py-2 align-top"><%= truncate(a.notes.to_s, length: 40) %></td>
               <td class="px-4 py-2 align-top">
-                <%# Users don't have show / cancel routes by default; show details inline instead %>
-                <%= link_to "Details", new_appointment_path(anchor: "appointment-#{a.id}"), class: "text-blue-600 mr-2" %>
+                <% if a.pending? %>
+                  <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800">Pending</span>
+                <% elsif a.confirmed? %>
+                  <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">Confirmed</span>
+                <% elsif a.canceled? %>
+                  <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-800">Canceled</span>
+                <% else %>
+                  <span class="px-2 py-1 text-xs rounded bg-gray-100 text-gray-800"><%= a.status.to_s.humanize %></span>
+                <% end %>
+              </td>
+              <td class="px-4 py-2 align-top">
+                <div class="flex flex-col space-y-1">
+                  <%= link_to "📅 Add to Calendar", export_ics_appointment_path(a), class: "text-blue-600 hover:text-blue-800 text-sm" %>
+                </div>
               </td>
             </tr>
           <% end %>

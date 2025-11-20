@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+  <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h2 style="color: #2563eb;">Appointment Confirmation</h2>
+    
+    <p>Dear <%= @appointment.appointment_for_first_name %> <%= @appointment.appointment_for_last_name %>,</p>
+    
+    <p>Your appointment has been successfully requested. Here are the details:</p>
+    
+    <div style="background-color: #f3f4f6; padding: 15px; border-radius: 5px; margin: 20px 0;">
+      <p style="margin: 5px 0;"><strong>Date & Time:</strong> <%= @appointment.start_time.strftime("%B %d, %Y at %I:%M %p") %></p>
+      <p style="margin: 5px 0;"><strong>Type:</strong> <%= @appointment.appointment_type.humanize %></p>
+      <p style="margin: 5px 0;"><strong>Category:</strong> <%= @appointment.category.humanize %></p>
+      <% if @appointment.notes.present? %>
+        <p style="margin: 5px 0;"><strong>Notes:</strong> <%= @appointment.notes %></p>
+      <% end %>
+    </div>
+    
+    <% if Setting.instance.auto_accept? %>
+      <p style="color: #16a34a;">✓ Your appointment has been automatically confirmed.</p>
+    <% else %>
+      <p style="color: #ea580c;">⏳ Your appointment is pending confirmation. You will receive another email once it's confirmed.</p>
+    <% end %>
+    
+    <div style="margin: 20px 0;">
+      <a href="<%= export_ics_appointment_url(@appointment) %>" style="display: inline-block; background-color: #2563eb; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+        📅 Add to Calendar
+      </a>
+    </div>
+    
+    <p>If you need to make any changes or cancel this appointment, please contact us.</p>
+    
+    <p>Best regards,<br/>
+    The Medical Team</p>
+  </div>
+</body>
+</html>

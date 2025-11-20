@@ -19,11 +19,22 @@ Rails.application.routes.draw do
         post :generate_invoice
       end
     end
+
+    resources :schedule_rules do
+      member do
+        patch :toggle_active
+      end
+    end
+
+    resources :blocked_slots
   end
 
   resources :appointments, only: [:index, :new, :create] do
     collection do
       get :availabilities
+    end
+    member do
+      get :export_ics
     end
   end
 end
