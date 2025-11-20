@@ -8,12 +8,16 @@ FactoryBot.define do
     role { :patient }
     validation_status { :approved }
 
-    trait :admin do
-      role { :admin }
+    trait :professional do
+      role { :professional }
       profession { "General Practitioner" }
       address { "123 Medical St" }
       city { "Paris" }
       zipcode { "75001" }
+    end
+
+    trait :admin do
+      role { :admin }
     end
 
     trait :pending do

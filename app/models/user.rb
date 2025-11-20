@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :recoverable, :rememberable, :validatable
 
-  enum :role, { patient: 0, admin: 1 }
+  enum :role, { patient: 0, professional: 1, admin: 2 }
   enum :validation_status, { pending: 0, approved: 1, rejected: 2 }, prefix: true
 
   has_many :appointments
@@ -13,15 +13,15 @@ class User < ApplicationRecord
   validates :phone_number, format: { with: /\A[+]?[0-9\s\-().]+\z/, message: "must be a valid phone number" }
 
   # Validations for professionals
-  validates :profession, :address, :city, :zipcode, presence: true, if: :admin?
+  validates :profession, :address, :city, :zipcode, presence: true, if: :professional?
 
-  scope :professionals, -> { where(role: :admin) }
+  scope :professionals, -> { where(role: :professional) }
 
   def name
     "#{first_name} #{last_name}"
   end
 
   def approved?
-    admin? || validation_status_approved?
+    admin? || professional? || validation_status_approved?
   end
 end

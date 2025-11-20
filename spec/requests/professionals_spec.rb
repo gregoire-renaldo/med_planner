@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe "Professionals", type: :request do
   describe "GET /professionals" do
-    let!(:pro1) { create(:user, :admin, first_name: "John", last_name: "Doe", profession: "Doctor", city: "Paris") }
-    let!(:pro2) { create(:user, :admin, first_name: "Jane", last_name: "Smith", profession: "Nurse", city: "Lyon") }
+    let!(:pro1) { create(:user, :professional, first_name: "John", last_name: "Doe", profession: "Doctor", city: "Paris") }
+    let!(:pro2) { create(:user, :professional, first_name: "Jane", last_name: "Smith", profession: "Nurse", city: "Lyon") }
     let!(:patient) { create(:user) }
 
     it "returns http success" do
@@ -31,7 +31,7 @@ RSpec.describe "Professionals", type: :request do
   end
 
   describe "GET /professionals/:id" do
-    let!(:pro) { create(:user, :admin) }
+    let!(:pro) { create(:user, :professional) }
 
     it "returns http success" do
       get professional_path(pro)

@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :appointment do
     association :user
-    association :professional, factory: [ :user, :admin ]
+    association :professional, factory: [ :user, :professional ]
     start_time { 1.day.from_now.change(hour: 10, min: 0) }
     end_time { start_time ? start_time + 30.minutes : nil }
     appointment_type { :in_practice }
