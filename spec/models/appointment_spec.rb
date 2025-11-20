@@ -42,6 +42,15 @@ RSpec.describe Appointment, type: :model do
         new_appointment = build(:appointment, start_time: 1.day.from_now.change(hour: 11, min: 0))
         expect(new_appointment).to be_valid
       end
+
+      it 'allows overlapping appointments for different professionals' do
+        other_professional = create(:user, :admin)
+        new_appointment = build(:appointment,
+          start_time: existing_appointment.start_time,
+          professional: other_professional
+        )
+        expect(new_appointment).to be_valid
+      end
     end
   end
 
