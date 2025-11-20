@@ -3,7 +3,7 @@ class Appointment < ApplicationRecord
   belongs_to :professional, class_name: "User", optional: true # Optional for now to support migration
   has_one :invoice, dependent: :destroy
 
-  enum :status, { pending: 0, confirmed: 1, canceled: 2 }
+  enum :status, { pending: 0, confirmed: 1, canceled: 2 }, default: :pending
   enum :category, { social_security: 0, liberal: 1 }
   enum :appointment_type, { in_practice: 0, visio: 1 }
 
