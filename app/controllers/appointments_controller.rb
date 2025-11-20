@@ -43,7 +43,7 @@ class AppointmentsController < ApplicationController
     @appointment.end_time = start_dt + setting.appointment_duration.minutes
 
     if @appointment.save
-      redirect_to appointments_path, notice: "Appointment requested."
+      redirect_to appointments_path, notice: "Appointment requested successfully!"
     else
       # Render the form again with errors, preserving all user input
       render :new, status: :unprocessable_entity
