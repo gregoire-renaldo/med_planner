@@ -44,7 +44,7 @@ RSpec.describe Appointment, type: :model do
       end
 
       it 'allows overlapping appointments for different professionals' do
-        other_professional = create(:user, :admin)
+        other_professional = create(:user, :professional)
         new_appointment = build(:appointment,
           start_time: existing_appointment.start_time,
           professional: other_professional

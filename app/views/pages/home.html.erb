@@ -22,8 +22,11 @@
           <% if user_signed_in? %>
             <%= link_to "Go to Dashboard", appointments_path, class: "rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" %>
           <% else %>
-            <%= link_to "Get started", new_user_registration_path, class: "rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" %>
-            <%= link_to "Log in", new_user_session_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+            <div class="flex gap-4">
+              <%= link_to "I am a Patient", new_user_registration_path(role: 'patient'), class: "rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" %>
+              <%= link_to "I am a Professional", new_user_registration_path(role: 'professional'), class: "rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm ring-1 ring-inset ring-blue-600 hover:bg-gray-50" %>
+            </div>
+            <%= link_to "Log in", new_user_session_path, class: "text-sm font-semibold leading-6 text-gray-900 self-center" %>
           <% end %>
         </div>
       </div>

@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_in_path_for(resource)
-    if resource.admin?
+    if resource.admin? || resource.professional?
       admin_root_path
     else
       stored_location_for(resource) || appointments_path
