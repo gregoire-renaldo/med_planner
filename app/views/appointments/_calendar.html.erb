@@ -1,0 +1,20 @@
+<div class="grid grid-cols-7 gap-2 text-sm text-center">
+  <% start = Date.current %>
+  <% (0..20).each do |i| %>
+    <% d = start + i.days %>
+    <% slots = AvailabilityService.new(d, professional).perform %>
+    <% available_weekdays = professional&.setting ? professional.setting.available_weekdays : Setting.instance.available_weekdays %>
+    <% disabled = !available_weekdays.map(&:to_i).include?(d.wday) || Holiday.where("start_date <= ? AND end_date >= ?", d, d).exists? %>
+    <button type="button" data-action="click->availability#selectDate" data-date="<%= d %>" class="p-2 rounded <%= disabled ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white hover:bg-blue-50 border border-gray-200' %>">
+      <div class="font-medium"><%= d.strftime('%a') %></div>
+      <div><%= d.day %></div>
+      <% if !disabled && slots.any? %>
+        <div class="text-xs text-green-700 mt-1"><%= pluralize(slots.size, 'slot') %></div>
+      <% elsif disabled %>
+        <div class="text-xs text-red-500 mt-1">Closed</div>
+      <% else %>
+        <div class="text-xs text-gray-500 mt-1">Full</div>
+      <% end %>
+    </button>
+  <% end %>
+</div>
