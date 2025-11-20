@@ -45,6 +45,44 @@
         </div>
 
         <div class="md:col-span-2">
+          <%= f.label :appointment_type, "Type of appointment", class: "block text-sm font-medium text-gray-700" %>
+          <div class="mt-2 space-y-2">
+            <% Appointment.appointment_types.each do |key, _value| %>
+              <label class="inline-flex items-center mr-6">
+                <%= f.radio_button :appointment_type, key, class: "form-radio h-4 w-4 text-blue-600" %>
+                <span class="ml-2"><%= key.humanize %></span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 border-t pt-4 mt-2">
+          <h3 class="text-lg font-medium text-gray-900 mb-3">Who is this appointment for?</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <%= f.label :appointment_for_first_name, "First name", class: "block text-sm font-medium text-gray-700" %>
+              <%= f.text_field :appointment_for_first_name, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+            </div>
+
+            <div>
+              <%= f.label :appointment_for_last_name, "Last name", class: "block text-sm font-medium text-gray-700" %>
+              <%= f.text_field :appointment_for_last_name, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+            </div>
+
+            <div>
+              <%= f.label :appointment_for_email, "Email", class: "block text-sm font-medium text-gray-700" %>
+              <%= f.email_field :appointment_for_email, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+            </div>
+
+            <div>
+              <%= f.label :appointment_for_phone, "Phone number", class: "block text-sm font-medium text-gray-700" %>
+              <%= f.telephone_field :appointment_for_phone, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", placeholder: "+33 6 12 34 56 78" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2">
           <%= f.label :notes, class: "block text-sm font-medium text-gray-700" %>
           <%= f.text_area :notes, rows: 4, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
         </div>
