@@ -10,29 +10,43 @@ class AppointmentsController < ApplicationController
 
   def new
     @appointment = Appointment.new
+    if params[:professional_id]
+      @professional = User.professionals.find_by(id: params[:professional_id])
+      @appointment.professional = @professional
+    end
   end
 
   def create
     # Convert date and time slot to datetime
     if params[:date].blank? || params[:time].blank?
-      redirect_to new_appointment_path, alert: "Please select a date and a time slot." and return
+      redirect_to new_appointment_path(professional_id: appointment_params[:professional_id]), alert: "Please select a date and a time slot." and return
     end
 
     start_dt = DateTime.parse("#{params[:date]} #{params[:time]}")
     @appointment = current_user.appointments.new(appointment_params)
     @appointment.start_time = start_dt
-    @appointment.end_time = start_dt + Setting.instance.appointment_duration.minutes
+
+    # Set professional explicitly if passed (though should be in params)
+    if appointment_params[:professional_id].present?
+      @professional = User.professionals.find_by(id: appointment_params[:professional_id])
+      @appointment.professional = @professional
+    end
+
+    # Use professional's settings for duration
+    setting = Setting.instance(@appointment.professional)
+    @appointment.end_time = start_dt + setting.appointment_duration.minutes
 
     if @appointment.save
       redirect_to appointments_path, notice: "Appointment requested."
     else
-      redirect_to new_appointment_path, alert: @appointment.errors.full_messages.to_sentence
+      redirect_to new_appointment_path(professional_id: @appointment.professional_id), alert: @appointment.errors.full_messages.to_sentence
     end
   end
 
   def availabilities
     date = Date.parse(params[:date]) rescue Date.today
-    @slots = AvailabilityService.new(date).perform
+    professional = User.professionals.find_by(id: params[:professional_id])
+    @slots = AvailabilityService.new(date, professional).perform
     render json: { slots: @slots.map { |s| s.strftime("%H:%M") } }
   end
 
@@ -58,7 +72,8 @@ class AppointmentsController < ApplicationController
       :appointment_for_first_name,
       :appointment_for_last_name,
       :appointment_for_email,
-      :appointment_for_phone
+      :appointment_for_phone,
+      :professional_id
     )
   end
 end

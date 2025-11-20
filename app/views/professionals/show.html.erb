@@ -1,0 +1,44 @@
+<div class="max-w-3xl mx-auto py-6 sm:px-6 lg:px-8">
+  <%= link_to "← Back to Search", professionals_path, class: "text-gray-500 hover:text-gray-900 mb-6 inline-block" %>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+      <div>
+        <h3 class="text-lg leading-6 font-medium text-gray-900"><%= @professional.name %></h3>
+        <p class="mt-1 max-w-2xl text-sm text-gray-500"><%= @professional.profession %></p>
+      </div>
+      <div class="h-16 w-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-2xl">
+        <%= @professional.first_name.first %><%= @professional.last_name.first %>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-200 px-4 py-5 sm:px-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Location</dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= @professional.address %><br>
+            <%= @professional.city %>, <%= @professional.zipcode %>
+          </dd>
+        </div>
+        
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Contact</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @professional.phone_number %></dd>
+        </div>
+
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-500">About</dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            Professional registered on MedPlanner.
+          </dd>
+        </div>
+      </dl>
+    </div>
+    
+    <div class="bg-gray-50 px-4 py-5 sm:px-6">
+      <h4 class="text-lg font-medium text-gray-900 mb-4">Book an Appointment</h4>
+      <%= link_to "Schedule Appointment", new_appointment_path(professional_id: @professional.id), class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+    </div>
+  </div>
+</div>

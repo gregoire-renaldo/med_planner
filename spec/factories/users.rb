@@ -10,6 +10,10 @@ FactoryBot.define do
 
     trait :admin do
       role { :admin }
+      profession { "General Practitioner" }
+      address { "123 Medical St" }
+      city { "Paris" }
+      zipcode { "75001" }
     end
 
     trait :pending do
