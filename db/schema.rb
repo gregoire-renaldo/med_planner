@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_19_204304) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_20_221814) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -28,6 +28,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_204304) do
     t.string "appointment_for_last_name"
     t.string "appointment_for_phone"
     t.string "appointment_for_email"
+    t.bigint "professional_id"
+    t.index ["professional_id"], name: "index_appointments_on_professional_id"
     t.index ["user_id"], name: "index_appointments_on_user_id"
   end
 
@@ -79,6 +81,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_204304) do
     t.jsonb "available_weekdays", default: [1, 2, 3, 4, 5]
     t.boolean "require_validation", default: false, null: false
     t.text "allowed_appointment_types"
+    t.bigint "user_id"
+    t.index ["user_id"], name: "index_settings_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -95,10 +99,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_204304) do
     t.integer "age"
     t.string "phone_number"
     t.integer "validation_status", default: 0, null: false
+    t.string "profession"
+    t.string "address"
+    t.string "city"
+    t.string "zipcode"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "appointments", "users"
+  add_foreign_key "appointments", "users", column: "professional_id"
   add_foreign_key "invoices", "appointments"
+  add_foreign_key "settings", "users"
 end

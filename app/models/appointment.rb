@@ -1,5 +1,6 @@
 class Appointment < ApplicationRecord
   belongs_to :user
+  belongs_to :professional, class_name: "User", optional: true # Optional for now to support migration
   has_one :invoice, dependent: :destroy
 
   enum :status, { pending: 0, confirmed: 1, canceled: 2 }
@@ -22,7 +23,7 @@ class Appointment < ApplicationRecord
 
   def end_time
     # Calculate end time dynamically based on settings if not set
-    super || start_time + Setting.instance.appointment_duration.minutes
+    super || start_time + current_setting.appointment_duration.minutes
   end
 
   # Public: Export appointment as ICS for calendar import
@@ -41,7 +42,7 @@ class Appointment < ApplicationRecord
 
     ics_status = status_mapping[status.to_s] || "TENTATIVE"
 
-    summary = "Medical Appointment - #{category.to_s.humanize}"
+    summary = "Appointment - #{category.to_s.humanize}"
     description = []
     description << "Type: #{appointment_type.to_s.humanize}" if appointment_type.present?
     if appointment_for_first_name.present? || appointment_for_last_name.present?
@@ -50,6 +51,7 @@ class Appointment < ApplicationRecord
     description << "Email: #{appointment_for_email}" if appointment_for_email.present?
     description << "Phone: #{appointment_for_phone}" if appointment_for_phone.present?
     description << "Notes: #{notes}" if notes.present?
+    description << "Professional: #{professional.name}" if professional.present?
 
     ics = <<~ICS
       BEGIN:VCALENDAR
@@ -75,33 +77,45 @@ class Appointment < ApplicationRecord
 
   private
 
+  def current_setting
+    Setting.instance(professional)
+  end
+
   def no_overlap
-    duration = Setting.instance.appointment_duration.minutes
+    duration = current_setting.appointment_duration.minutes
     calculated_end = start_time + duration
 
-    if Appointment.where.not(id: id)
-                  .where(status: [ :pending, :confirmed ])
-                  .where("start_time < ? AND end_time > ?", calculated_end, start_time)
-                  .exists?
+    # Check overlap only for the same professional
+    scope = Appointment.where.not(id: id)
+                       .where(status: [ :pending, :confirmed ])
+                       .where("start_time < ? AND end_time > ?", calculated_end, start_time)
+
+    scope = scope.where(professional_id: professional_id) if professional_id.present?
+
+    if scope.exists?
       errors.add(:start_time, "is already booked.")
     end
   end
 
   def not_on_holiday
+    # Holidays are currently global, but could be per-professional later
     if Holiday.where("start_date <= ? AND end_date >= ?", start_time.to_date, start_time.to_date).exists?
       errors.add(:start_time, "falls on a holiday.")
     end
   end
 
   def not_blocked
-    calculated_end = start_time + Setting.instance.appointment_duration.minutes
+    calculated_end = start_time + current_setting.appointment_duration.minutes
+    # Blocked slots should ideally be per professional too, but assuming global for now or need update
+    # For now, let's assume BlockedSlot is global or we need to add professional_id to it too.
+    # To keep it simple, we'll check global blocked slots.
     if BlockedSlot.where("start_time < ? AND end_time > ?", calculated_end, start_time).exists?
       errors.add(:start_time, "is blocked by administrator.")
     end
   end
 
   def appointment_type_allowed
-    setting = Setting.instance
+    setting = current_setting
     return unless setting.allowed_appointment_types.present?
 
     allowed_types = JSON.parse(setting.allowed_appointment_types) rescue []
@@ -113,15 +127,15 @@ class Appointment < ApplicationRecord
   end
 
   def user_approved
-    setting = Setting.instance
+    setting = current_setting
     if setting.require_validation && user.patient? && !user.approved?
-      errors.add(:base, "Your account must be validated by the physician before booking appointments.")
+      errors.add(:base, "Your account must be validated by the professional before booking appointments.")
     end
   end
 
   def check_auto_accept
-    if Setting.instance.auto_accept?
-      self.update(status: :confirmed, end_time: start_time + Setting.instance.appointment_duration.minutes)
+    if current_setting.auto_accept?
+      self.update(status: :confirmed, end_time: start_time + current_setting.appointment_duration.minutes)
       AppointmentMailer.with(appointment: self).confirmation_email.deliver_later
     end
   end
@@ -132,10 +146,15 @@ class Appointment < ApplicationRecord
       AppointmentMailer.with(appointment: self).patient_confirmation_email.deliver_later
     end
 
-    # Send notification to the physician/admin
-    admin_user = User.where(role: :admin).first
-    if admin_user&.email.present?
-      AppointmentMailer.with(appointment: self, admin: admin_user).admin_notification_email.deliver_later
+    # Send notification to the professional
+    if professional&.email.present?
+      AppointmentMailer.with(appointment: self, admin: professional).admin_notification_email.deliver_later
+    elsif !professional_id.present?
+      # Fallback to first admin if no professional assigned (legacy)
+      admin_user = User.where(role: :admin).first
+      if admin_user&.email.present?
+        AppointmentMailer.with(appointment: self, admin: admin_user).admin_notification_email.deliver_later
+      end
     end
   end
 end

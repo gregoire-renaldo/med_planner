@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_in_path_for(resource)
-    if resource.admin?
+    if resource.admin? || resource.professional?
       admin_root_path
     else
       stored_location_for(resource) || appointments_path
@@ -22,7 +22,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [ :first_name, :last_name, :phone_number, :age ])
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :first_name, :last_name, :phone_number, :age ])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :first_name, :last_name, :phone_number, :age, :role, :profession, :address, :city, :zipcode ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :first_name, :last_name, :phone_number, :age, :role, :profession, :address, :city, :zipcode ])
   end
 end
