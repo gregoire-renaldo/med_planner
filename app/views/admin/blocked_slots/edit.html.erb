@@ -1,0 +1,34 @@
+<div class="max-w-2xl mx-auto my-10">
+  <h1 class="text-3xl font-bold mb-6">Edit Blocked Slot</h1>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <%= form_with model: [:admin, @blocked_slot], local: true do |f| %>
+      <%= render "shared/error_messages", resource: @blocked_slot %>
+
+      <div class="space-y-4">
+        <div>
+          <%= f.label :start_time, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.datetime_field :start_time, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+          <p class="mt-1 text-sm text-gray-500">Select the start date and time for the blocked period</p>
+        </div>
+
+        <div>
+          <%= f.label :end_time, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.datetime_field :end_time, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+          <p class="mt-1 text-sm text-gray-500">Select the end date and time for the blocked period</p>
+        </div>
+
+        <div>
+          <%= f.label :reason, class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_area :reason, rows: 3, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", placeholder: "e.g., Conference, Vacation, Emergency..." %>
+          <p class="mt-1 text-sm text-gray-500">Optional: Provide a reason for blocking this time slot</p>
+        </div>
+
+        <div class="flex justify-between items-center pt-4">
+          <%= f.submit "Update Blocked Slot", class: "bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700" %>
+          <%= link_to "Cancel", admin_blocked_slots_path, class: "text-gray-600 hover:underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

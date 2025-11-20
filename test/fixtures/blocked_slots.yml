@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  start_time: 2025-11-19 21:39:23
+  end_time: 2025-11-19 21:39:23
+  reason: MyString
+
+two:
+  start_time: 2025-11-19 21:39:23
+  end_time: 2025-11-19 21:39:23
+  reason: MyString

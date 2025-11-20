@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_19_120000) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_19_204304) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -23,7 +23,20 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_120000) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "appointment_type"
+    t.string "appointment_for_first_name"
+    t.string "appointment_for_last_name"
+    t.string "appointment_for_phone"
+    t.string "appointment_for_email"
     t.index ["user_id"], name: "index_appointments_on_user_id"
+  end
+
+  create_table "blocked_slots", force: :cascade do |t|
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.string "reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "holidays", force: :cascade do |t|
@@ -44,6 +57,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_120000) do
     t.index ["appointment_id"], name: "index_invoices_on_appointment_id"
   end
 
+  create_table "schedule_rules", force: :cascade do |t|
+    t.integer "day_of_week", null: false
+    t.time "start_time", null: false
+    t.time "end_time", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["day_of_week"], name: "index_schedule_rules_on_day_of_week"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.boolean "auto_accept"
     t.integer "appointment_duration"
@@ -54,6 +77,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "available_weekdays", default: [1, 2, 3, 4, 5]
+    t.boolean "require_validation", default: false, null: false
+    t.text "allowed_appointment_types"
   end
 
   create_table "users", force: :cascade do |t|
@@ -67,6 +92,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_120000) do
     t.integer "role"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "age"
+    t.string "phone_number"
+    t.integer "validation_status", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end

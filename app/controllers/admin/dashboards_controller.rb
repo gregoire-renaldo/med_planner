@@ -1,7 +1,25 @@
 module Admin
   class DashboardsController < BaseController
     def index
-      @appointments = Appointment.where(start_time: params.fetch(:start_date, Date.today).beginning_of_month.beginning_of_week..params.fetch(:start_date, Date.today).end_of_month.end_of_week)
+      start_date = params[:start_date].present? ? Date.parse(params[:start_date]) : Date.today
+      view_mode = params[:view_mode] || 'month'
+      
+      @start_date = start_date
+      @view_mode = view_mode
+      
+      # Calculate date range based on view mode
+      if view_mode == 'week'
+        week_start = start_date.beginning_of_week
+        range_start = week_start
+        range_end = week_start.end_of_week
+      else # month view
+        range_start = start_date.beginning_of_month
+        range_end = start_date.end_of_month
+      end
+      
+      @appointments = Appointment.where(start_time: range_start.beginning_of_day..range_end.end_of_day)
+                                 .includes(:user)
+                                 .order(:start_time)
     end
     
     def settings
