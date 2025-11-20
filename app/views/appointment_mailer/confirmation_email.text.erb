@@ -1,0 +1,22 @@
+Hello <%= @appointment.user.first_name %>,
+
+Your appointment has been CONFIRMED!
+
+Appointment Details:
+--------------------
+Date: <%= @appointment.start_time.strftime("%A, %B %d, %Y") %>
+Time: <%= @appointment.start_time.strftime("%I:%M %p") %>
+Duration: <%= Setting.instance.appointment_duration %> minutes
+Type: <%= @appointment.appointment_type.humanize %>
+Category: <%= @appointment.category.humanize %>
+
+<% if @appointment.notes.present? %>
+Notes: <%= @appointment.notes %>
+<% end %>
+
+If you need to make any changes, please contact us as soon as possible.
+
+We look forward to seeing you!
+
+---
+This is an automated message. Please do not reply to this email.
