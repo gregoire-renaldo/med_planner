@@ -1,8 +1,11 @@
 class AppointmentsController < ApplicationController
-  before_action :set_appointment, only: [:export_ics]
+  before_action :set_appointment, only: [ :show, :export_ics ]
 
   def index
     @appointments = current_user.appointments.order(start_time: :asc)
+  end
+
+  def show
   end
 
   def new
@@ -35,10 +38,10 @@ class AppointmentsController < ApplicationController
 
   def export_ics
     ics = @appointment.to_ics
-    send_data ics, 
+    send_data ics,
       filename: "appointment_#{@appointment.id}.ics",
-      type: 'text/calendar',
-      disposition: 'attachment'
+      type: "text/calendar",
+      disposition: "attachment"
   end
 
   private
@@ -49,8 +52,8 @@ class AppointmentsController < ApplicationController
 
   def appointment_params
     params.require(:appointment).permit(
-      :category, 
-      :notes, 
+      :category,
+      :notes,
       :appointment_type,
       :appointment_for_first_name,
       :appointment_for_last_name,

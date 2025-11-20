@@ -40,6 +40,9 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
+    - BREVO_SMTP_USERNAME
+    - BREVO_SMTP_PASSWORD
+    - EMAIL_INTERCEPTOR_ADDRESS
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
@@ -54,6 +57,10 @@ env:
     # Match this to any external database server to configure Active Record correctly
     # Use med_planner-db for a db accessory server on same machine via local kamal docker network.
     DB_HOST: med_planner-db
+
+    # Email interceptor (set to 'true' to enable for testing)
+    EMAIL_INTERCEPTOR_ENABLED: false
+
 
     # Log everything from Rails
     # RAILS_LOG_LEVEL: debug
