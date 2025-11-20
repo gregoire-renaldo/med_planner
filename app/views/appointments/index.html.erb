@@ -44,6 +44,7 @@
               </td>
               <td class="px-4 py-2 align-top">
                 <div class="flex flex-col space-y-1">
+                  <%= link_to "View Details", appointment_path(a), class: "text-blue-600 hover:text-blue-800 text-sm font-medium" %>
                   <%= link_to "📅 Add to Calendar", export_ics_appointment_path(a), class: "text-blue-600 hover:text-blue-800 text-sm" %>
                 </div>
               </td>
