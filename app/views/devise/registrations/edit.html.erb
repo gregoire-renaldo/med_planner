@@ -1,59 +1,127 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50">
-  <div class="max-w-md w-full bg-white p-8 rounded-lg shadow">
-    <h2 class="text-2xl font-bold mb-4">Edit your account</h2>
-
-    <%= render "devise/shared/error_messages" %>
-
-    <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), local: true do |f| %>
-      <div class="space-y-4">
-        <div>
-          <%= f.label :first_name, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.text_field :first_name, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-        </div>
-
-        <div>
-          <%= f.label :last_name, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.text_field :last_name, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-        </div>
-
-        <div>
-          <%= f.label :phone_number, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.telephone_field :phone_number, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", placeholder: "+33 6 12 34 56 78" %>
-        </div>
-
-        <div>
-          <%= f.label :age, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.number_field :age, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400", min: 1, max: 150 %>
-        </div>
-
-        <div>
-          <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.email_field :email, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-        </div>
-
-        <div>
-          <%= f.label :password, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.password_field :password, autocomplete: "new-password", class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-          <p class="text-xs text-gray-500 mt-1">Leave blank if you don't want to change it</p>
-        </div>
-
-        <div>
-          <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.password_field :password_confirmation, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-        </div>
-
-        <div>
-          <%= f.label :current_password, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.password_field :current_password, class: "mt-1 block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" %>
-          <p class="text-xs text-gray-500 mt-1">Enter your current password to confirm changes</p>
-        </div>
-
-        <%= f.submit "Update", class: "w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+<div class="mx-auto max-w-5xl space-y-8">
+  <section class="overflow-hidden rounded-[2rem] bg-gradient-to-r from-sky-700 via-cyan-600 to-teal-500 px-8 py-10 text-white shadow-lg shadow-sky-200/70">
+    <p class="text-sm font-semibold uppercase tracking-[0.24em] text-sky-100">Account</p>
+    <div class="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl space-y-3">
+        <h1 class="text-4xl font-semibold tracking-tight">My account</h1>
+        <p class="text-base text-sky-50/90">
+          Keep your profile up to date so appointments, reminders, and professional information always stay accurate.
+        </p>
       </div>
+      <div class="rounded-2xl bg-white/15 px-4 py-3 text-sm text-sky-50 backdrop-blur">
+        Signed in as <span class="font-semibold"><%= resource.email %></span>
+      </div>
+    </div>
+  </section>
+
+  <%= render "devise/shared/error_messages" %>
+
+  <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), local: true, class: "space-y-8" do |f| %>
+    <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="mb-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-slate-900">Personal information</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            These details are shared across your MedPlanner experience and appear in appointment-related communication.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-600">
+          Role: <span class="font-semibold capitalize text-slate-900"><%= resource.role %></span>
+        </div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <%= f.label :first_name, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :first_name, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+        </div>
+
+        <div>
+          <%= f.label :last_name, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :last_name, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+        </div>
+
+        <div>
+          <%= f.label :phone_number, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.telephone_field :phone_number, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200", placeholder: "+33 6 12 34 56 78" %>
+        </div>
+
+        <div>
+          <%= f.label :age, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.number_field :age, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200", min: 1, max: 150 %>
+        </div>
+
+        <div class="md:col-span-2">
+          <%= f.label :email, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.email_field :email, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+        </div>
+      </div>
+    </section>
+
+    <% if resource.professional? %>
+      <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+        <div class="mb-6">
+          <h2 class="text-2xl font-semibold text-slate-900">Professional details</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            This information helps patients understand who you are and where they can find you.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="md:col-span-2">
+            <%= f.label :profession, "Profession", class: "mb-2 block text-sm font-medium text-slate-700" %>
+            <%= f.text_field :profession, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          </div>
+
+          <div class="md:col-span-2">
+            <%= f.label :address, "Address", class: "mb-2 block text-sm font-medium text-slate-700" %>
+            <%= f.text_field :address, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          </div>
+
+          <div>
+            <%= f.label :city, "City", class: "mb-2 block text-sm font-medium text-slate-700" %>
+            <%= f.text_field :city, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          </div>
+
+          <div>
+            <%= f.label :zipcode, "Zipcode", class: "mb-2 block text-sm font-medium text-slate-700" %>
+            <%= f.text_field :zipcode, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          </div>
+        </div>
+      </section>
     <% end %>
 
-    <div class="mt-6 text-center text-sm text-gray-600">
-      <%= link_to "Back", root_path, class: "text-blue-600 underline" %>
+    <section class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-slate-900">Password &amp; security</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+          Leave the new password fields blank if you only want to update profile information. Your current password is always required to save changes.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <%= f.label :password, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.password_field :password, autocomplete: "new-password", class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          <p class="mt-2 text-xs text-slate-500">Leave blank if you do not want to change it.</p>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.password_field :password_confirmation, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+        </div>
+
+        <div class="md:col-span-2">
+          <%= f.label :current_password, class: "mb-2 block text-sm font-medium text-slate-700" %>
+          <%= f.password_field :current_password, class: "block w-full rounded-2xl border border-slate-200 px-4 py-3 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" %>
+          <p class="mt-2 text-xs text-slate-500">Enter your current password to confirm every account update.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <%= link_to "Back to appointments", appointments_path, class: "text-sm font-medium text-slate-600 transition hover:text-sky-700" %>
+      <%= f.submit "Save changes", class: "inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800" %>
     </div>
-  </div>
+  <% end %>
 </div>
