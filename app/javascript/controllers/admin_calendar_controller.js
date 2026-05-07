@@ -4,7 +4,6 @@ export default class extends Controller {
   static targets = ["monthView", "weekView", "monthBtn", "weekBtn", "periodTitle", "prevLabel", "nextLabel"]
   
   connect() {
-    // Get current date from URL params or use today
     const urlParams = new URLSearchParams(window.location.search)
     const startDateParam = urlParams.get('start_date')
     const viewModeParam = urlParams.get('view_mode')
@@ -55,7 +54,6 @@ export default class extends Controller {
   }
   
   updateView() {
-    // Update button styles
     if (this.hasMonthBtnTarget && this.hasWeekBtnTarget) {
       if (this.viewMode === 'month') {
         this.monthBtnTarget.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300')
@@ -70,7 +68,6 @@ export default class extends Controller {
       }
     }
     
-    // Update view visibility
     if (this.hasMonthViewTarget && this.hasWeekViewTarget) {
       if (this.viewMode === 'month') {
         this.monthViewTarget.classList.remove('hidden')
@@ -81,7 +78,6 @@ export default class extends Controller {
       }
     }
     
-    // Update labels
     if (this.hasPrevLabelTarget && this.hasNextLabelTarget) {
       if (this.viewMode === 'month') {
         this.prevLabelTarget.textContent = 'Previous Month'
@@ -134,7 +130,6 @@ export default class extends Controller {
     const date = button.dataset.date
     const dateObj = new Date(date + 'T12:00:00')
     
-    // Update selected state
     document.querySelectorAll('button[data-date]').forEach(btn => {
       if (btn === button) {
         btn.classList.add('ring-4', 'ring-blue-400')
@@ -143,15 +138,12 @@ export default class extends Controller {
       }
     })
     
-    // Get appointments for this date
     const appointments = window.appointmentsData[date] || []
     
-    // Show details section
     const detailsSection = document.getElementById('selected-date-details')
     const titleElement = document.getElementById('selected-date-title')
     const contentElement = document.getElementById('selected-date-content')
     
-    // Format date nicely
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
     titleElement.textContent = dateObj.toLocaleDateString('en-US', options)
     
@@ -166,7 +158,6 @@ export default class extends Controller {
         </div>
       `
     } else {
-      // Sort appointments by time
       appointments.sort((a, b) => a.time.localeCompare(b.time))
       
       contentElement.innerHTML = appointments.map(appt => {
