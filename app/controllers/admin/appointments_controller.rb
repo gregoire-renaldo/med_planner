@@ -35,7 +35,6 @@ module Admin
     end
 
     def authorize_appointment
-      # Professionals can only manage their own appointments
       if current_user.professional? && @appointment.professional_id != current_user.id
         redirect_to admin_root_path, alert: "Access Denied"
       end
