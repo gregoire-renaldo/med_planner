@@ -112,20 +112,7 @@ spec/             RSpec coverage
 
 Production deployment is set up with Kamal and Docker.
 
-Quick deploy:
-
-```bash
-./scripts/one_click_deploy.sh
-```
-
-Deployment details live in:
-
-- [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)
-- [README-deploy.md](README-deploy.md)
-- [KAMAL_COMMANDS.md](KAMAL_COMMANDS.md)
-
 ## Notes
 
 - Appointment availability is computed from working hours, weekdays, holidays, blocked slots, and existing bookings.
 - Email notifications are implemented; in development, they can be previewed through Letter Opener.
-- The app currently supports both in-practice and video appointment types.

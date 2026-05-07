@@ -54,6 +54,110 @@
     </div>
   </div>
 
+  <section class="mb-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-sky-600">Billing overview</p>
+        <h2 class="mt-2 text-2xl font-semibold text-slate-900">Billing queue</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+          Track confirmed liberal appointments that still need an invoice, then jump back into drafts, sent invoices, and paid work without hunting through the calendar.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-600">
+        <span class="font-semibold text-slate-900"><%= @billing_rows.count %></span> billable appointments in this period
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-4">
+      <div class="rounded-2xl bg-amber-50 p-5">
+        <p class="text-sm font-medium text-amber-700">To bill</p>
+        <p class="mt-2 text-3xl font-semibold text-amber-900"><%= @billing_counts[:to_bill] %></p>
+        <p class="mt-2 text-sm text-amber-700"><%= "#{@billing_counts[:to_bill]} #{'appointment'.pluralize(@billing_counts[:to_bill])} ready to invoice" %></p>
+      </div>
+      <div class="rounded-2xl bg-sky-50 p-5">
+        <p class="text-sm font-medium text-sky-700">Draft invoices</p>
+        <p class="mt-2 text-3xl font-semibold text-sky-900"><%= @billing_counts[:draft] %></p>
+        <p class="mt-2 text-sm text-sky-700"><%= "#{@billing_counts[:draft]} draft #{'invoice'.pluralize(@billing_counts[:draft])}" %></p>
+      </div>
+      <div class="rounded-2xl bg-violet-50 p-5">
+        <p class="text-sm font-medium text-violet-700">Sent</p>
+        <p class="mt-2 text-3xl font-semibold text-violet-900"><%= @billing_counts[:sent] %></p>
+        <p class="mt-2 text-sm text-violet-700"><%= "#{@billing_counts[:sent]} sent #{'invoice'.pluralize(@billing_counts[:sent])}" %></p>
+      </div>
+      <div class="rounded-2xl bg-emerald-50 p-5">
+        <p class="text-sm font-medium text-emerald-700">Paid</p>
+        <p class="mt-2 text-3xl font-semibold text-emerald-900"><%= @billing_counts[:paid] %></p>
+        <p class="mt-2 text-sm text-emerald-700"><%= "#{@billing_counts[:paid]} paid #{'invoice'.pluralize(@billing_counts[:paid])}" %></p>
+      </div>
+    </div>
+
+    <div class="mt-6 overflow-hidden rounded-[1.5rem] border border-slate-200">
+      <div class="border-b border-slate-200 bg-slate-50 px-5 py-4">
+        <div class="grid gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 md:grid-cols-[1.4fr_1fr_0.8fr_0.8fr_0.9fr]">
+          <span>Patient</span>
+          <span>Appointment</span>
+          <span>Status</span>
+          <span>Amount</span>
+          <span>Action</span>
+        </div>
+      </div>
+
+      <% if @billing_rows.any? %>
+        <div class="divide-y divide-slate-200">
+          <% @billing_rows.each do |row| %>
+            <% appointment = row[:appointment] %>
+            <% invoice = row[:invoice] %>
+            <% state = row[:state] %>
+            <% action_label = case state
+              when :to_bill then "Create invoice"
+              when :draft then "Open draft"
+              else "View invoice"
+            end %>
+            <% badge_classes = case state
+              when :to_bill then "bg-amber-100 text-amber-800"
+              when :draft then "bg-sky-100 text-sky-800"
+              when :sent then "bg-violet-100 text-violet-800"
+              else "bg-emerald-100 text-emerald-800"
+            end %>
+
+            <div class="grid gap-4 px-5 py-4 md:grid-cols-[1.4fr_1fr_0.8fr_0.8fr_0.9fr] md:items-center">
+              <div>
+                <p class="text-sm font-semibold text-slate-900"><%= [ appointment.appointment_for_first_name, appointment.appointment_for_last_name ].join(" ") %></p>
+                <p class="mt-1 text-sm text-slate-500"><%= appointment.user.email %></p>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900"><%= l(appointment.start_time, format: "%d %b %Y") %></p>
+                <p class="mt-1 text-sm text-slate-500"><%= appointment.start_time.strftime("%H:%M") %> · <%= appointment.appointment_type.humanize %></p>
+              </div>
+              <div>
+                <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold <%= badge_classes %>"><%= state.to_s.humanize %></span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900"><%= number_to_currency(row[:amount], unit: "EUR ", separator: ".", delimiter: ",") %></p>
+                <p class="mt-1 text-xs text-slate-500">
+                  <% if invoice.present? %>
+                    Saved invoice
+                  <% else %>
+                    Uses current hourly rate
+                  <% end %>
+                </p>
+              </div>
+              <div>
+                <%= link_to action_label, admin_appointment_invoice_path(appointment), class: "inline-flex w-full items-center justify-center rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="px-5 py-10 text-center">
+          <p class="text-sm font-medium text-slate-700">No billable appointments in this period.</p>
+          <p class="mt-2 text-sm text-slate-500">Confirmed liberal appointments will appear here as soon as they are ready for billing.</p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
   <!-- Calendar View -->
   <div class="bg-white rounded-lg shadow-lg p-6">
     <div class="flex items-center justify-between mb-6">
@@ -201,9 +305,7 @@
                 </div>
               <% elsif appt.confirmed? && appt.liberal? %>
                 <div class="mt-2">
-                  <%= button_to generate_invoice_admin_appointment_path(appt), class: "w-full bg-blue-500 text-white text-xs py-1 px-2 rounded hover:bg-blue-600" do %>
-                    💰 Bill
-                  <% end %>
+                  <%= link_to "Manage invoice", admin_appointment_invoice_path(appt), class: "block w-full rounded bg-blue-500 px-2 py-1 text-center text-xs text-white hover:bg-blue-600" %>
                 </div>
               <% end %>
             </div>
@@ -228,7 +330,7 @@
       notes: a.notes,
       confirm_path: confirm_admin_appointment_path(a),
       cancel_path: cancel_admin_appointment_path(a),
-      invoice_path: (generate_invoice_admin_appointment_path(a) if a.liberal?)
+      invoice_path: (admin_appointment_invoice_path(a) if a.confirmed? && a.liberal?)
     }}
   }.to_json %>;
 </script>

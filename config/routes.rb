@@ -20,7 +20,10 @@ Rails.application.routes.draw do
       member do
         patch :confirm
         patch :cancel
-        post :generate_invoice
+      end
+
+      resource :invoice, only: [ :show, :update ], controller: :appointment_invoices do
+        get :download
       end
     end
 

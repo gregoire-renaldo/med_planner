@@ -198,12 +198,9 @@ export default class extends Controller {
         } else if (appt.status === 'confirmed' && appt.liberal && appt.invoice_path) {
           actions = `
             <div class="mt-4">
-              <form action="${appt.invoice_path}" method="post">
-                <input type="hidden" name="authenticity_token" value="${this.getAuthToken()}">
-                <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 font-semibold">
-                  💰 Generate Invoice
-                </button>
-              </form>
+              <a href="${appt.invoice_path}" class="block w-full rounded-lg bg-blue-500 px-4 py-2 text-center font-semibold text-white hover:bg-blue-600">
+                Manage Invoice
+              </a>
             </div>
           `
         }
