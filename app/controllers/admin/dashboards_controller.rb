@@ -22,7 +22,7 @@ module Admin
         appointments_scope = appointments_scope.where(professional_id: current_user.id)
       end
 
-      @appointments = appointments_scope.includes(:user).order(:start_time)
+      @appointments = appointments_scope.includes(:user, :invoice).order(:start_time)
     end
 
     def settings

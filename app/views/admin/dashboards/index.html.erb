@@ -201,9 +201,7 @@
                 </div>
               <% elsif appt.confirmed? && appt.liberal? %>
                 <div class="mt-2">
-                  <%= button_to generate_invoice_admin_appointment_path(appt), class: "w-full bg-blue-500 text-white text-xs py-1 px-2 rounded hover:bg-blue-600" do %>
-                    💰 Bill
-                  <% end %>
+                  <%= link_to "Manage invoice", admin_appointment_invoice_path(appt), class: "block w-full rounded bg-blue-500 px-2 py-1 text-center text-xs text-white hover:bg-blue-600" %>
                 </div>
               <% end %>
             </div>
@@ -228,7 +226,7 @@
       notes: a.notes,
       confirm_path: confirm_admin_appointment_path(a),
       cancel_path: cancel_admin_appointment_path(a),
-      invoice_path: (generate_invoice_admin_appointment_path(a) if a.liberal?)
+      invoice_path: (admin_appointment_invoice_path(a) if a.confirmed? && a.liberal?)
     }}
   }.to_json %>;
 </script>

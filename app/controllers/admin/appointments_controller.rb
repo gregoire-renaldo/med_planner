@@ -1,7 +1,7 @@
 module Admin
   class AppointmentsController < BaseController
-    before_action :set_appointment, only: [ :confirm, :cancel, :generate_invoice ]
-    before_action :authorize_appointment, only: [ :confirm, :cancel, :generate_invoice ]
+    before_action :set_appointment, only: [ :confirm, :cancel ]
+    before_action :authorize_appointment, only: [ :confirm, :cancel ]
 
     def confirm
       @appointment.update(status: :confirmed)
@@ -12,20 +12,6 @@ module Admin
     def cancel
       @appointment.update(status: :canceled)
       redirect_to admin_root_path, notice: "Appointment canceled"
-    end
-
-    def generate_invoice
-      return unless @appointment.liberal?
-
-      pdf = Prawn::Document.new do
-        text "INVOICE", size: 30, style: :bold
-        move_down 20
-        text "Patient: #{@appointment.user.name}"
-        text "Date: #{@appointment.start_time}"
-        text "Amount: #{Setting.instance(@appointment.professional).hourly_rate}"
-      end
-
-      send_data pdf.render, filename: "invoice_#{@appointment.id}.pdf", type: "application/pdf"
     end
 
     private
