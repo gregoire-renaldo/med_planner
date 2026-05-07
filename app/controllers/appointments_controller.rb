@@ -19,7 +19,6 @@ class AppointmentsController < ApplicationController
   end
 
   def create
-    # Convert date and time slot to datetime
     if params[:date].blank? || params[:time].blank?
       flash.now[:alert] = "Please select a date and a time slot."
       @appointment = current_user.appointments.new(appointment_params)
@@ -32,20 +31,17 @@ class AppointmentsController < ApplicationController
     @appointment = current_user.appointments.new(appointment_params)
     @appointment.start_time = start_dt
 
-    # Set professional explicitly if passed (though should be in params)
     if appointment_params[:professional_id].present?
       @professional = User.professionals.find_by(id: appointment_params[:professional_id])
       @appointment.professional = @professional
     end
 
-    # Use professional's settings for duration
     setting = Setting.instance(@appointment.professional)
     @appointment.end_time = start_dt + setting.appointment_duration.minutes
 
     if @appointment.save
       redirect_to appointments_path, notice: "Appointment requested successfully!"
     else
-      # Render the form again with errors, preserving all user input
       render :new, status: :unprocessable_entity
     end
   end
