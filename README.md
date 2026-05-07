@@ -84,13 +84,15 @@ The app will then be available at `http://localhost:3000`.
 - `/admin` for the admin/professional dashboard
 - `/letter_opener` for email previews in development
 
-## Seeded Demo Accounts
+## Local Demo Accounts
 
-After running `bin/rails db:seed`, you can explore the app with:
+After running `bin/rails db:seed` in development, you can explore the app with:
 
 - Admin: `admin@example.com` / `password`
 - Professional: `professional@example.com` / `password`
 - Patient: `patient@example.com` / `password`
+
+These demo accounts are intended for local development only and are not seeded outside development.
 
 ## Project Structure
 
