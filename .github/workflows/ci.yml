@@ -85,6 +85,12 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/med_planner_test
         run: bundle exec rails db:prepare
 
+      - name: Build Tailwind assets
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/med_planner_test
+        run: bundle exec rails tailwindcss:build
+
       - name: Run RSpec
         env:
           RAILS_ENV: test
